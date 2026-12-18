@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>多彩光标助手使用说明 | 抱常守中</title>
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <header><nav aria-label="文档导航"><a href="../.././">开发者文档</a> <span aria-hidden="true">/</span> <a href="./">多彩光标助手</a></nav></header>
+  <main>
+    <h1>多彩光标助手使用说明</h1>
+    <p>豆包工作版 1.0.3 · 抱常守中</p>
+<p>多彩光标助手在电脑上调用办公软件，把正在编辑的位置用彩色光标标出来。表格里同一批最多显示 32 个光标，实际数量取决于写入位置和窗口大小。光标表示编辑位置，不代表有多人在线。保存前会移除标记，重新打开文件时只保留编辑结果。</p>
+<h2>在豆包工作桌面端试用</h2>
+<p>在「插件 · 技能 · 工作台」的「插件」页找到已安装的多彩光标助手。打开新对话，输入 <code>@</code> 并选中插件，再发送「用多彩光标助手演示一下门店波浪」。测试版名称可能带「测试版」后缀。保持 WPS 或 Excel 窗口可见，结束后到 Windows 的「文档」目录查看生成的门店销售表。</p>
+<h2>在 Windows 上安装本地版</h2>
+<p>需要 Windows 10 或 11、豆包工作桌面端、Windows PowerShell 5.1 和 .NET Framework 4.x 编译器。请安装任务对应的 WPS 或 Microsoft Office 桌面组件。仅使用网页版无法显示桌面编辑过程。</p>
+<ol>
+<li>完整解压豆包工作本地版 ZIP。升级时，先结束运行中的任务，把旧版「多彩光标助手」或「colorpilot」文件夹移到技能目录外备份。</li>
+<li>在资源管理器地址栏输入 <code>%USERPROFILE%\DoubaoWork\skills</code>，把解压后的「多彩光标助手」文件夹放进去。检查文件路径为 <code>多彩光标助手\SKILL.md</code>，中间没有多套一层文件夹。</li>
+<li>打开豆包工作，新建任务，输入 <code>/</code>，选择「多彩光标助手」。列表未刷新时，完全退出豆包工作再打开。</li>
+<li>发送「用虚构数据演示门店波浪填表」。首次运行会在本机编译辅助程序。请确认技能来源可信，并核对豆包工作请求的本机执行和文件权限。</li>
+<li>保持表格窗口可见，等待写入结束。打开 Windows「文档」文件夹，找到文件名以「门店销售-」开头的工作簿，重新打开检查数据。</li>
+</ol>
+<p>也可以直接双击技能目录里的「双击体验门店波浪.cmd」或「双击体验演唱会.cmd」。演唱会示例用 192 个虚构座位演示填表，不涉及真实购票。默认优先使用 WPS，指定软件时可以说「用微软 Excel 演示门店波浪」。</p>
+<h2>处理自己的文件</h2>
+<p>先用脱敏副本试用。附上文件后说清目标位置、要写入的内容和输出位置。执行时不要切换同一办公软件实例中的文档或手动保存。</p>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>示例指令</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Excel 表格</td>
+<td>在第一张表的空白 D1 写入“合计”，D2 写入公式 =SUM(B2:C2)，另存为新文件。</td>
+</tr>
+<tr>
+<td>Word 文档</td>
+<td>把正文里第一处“周五下午”改为“周六上午”，保留原件。</td>
+</tr>
+<tr>
+<td>PowerPoint 演示文稿</td>
+<td>在末尾新增一页，标题写“读书会安排”，正文写“周六下午两点，二楼阅览室”，另存副本。</td>
+</tr>
+</tbody>
+</table>
+<p>新表使用 .xlsx。另支持 .docx 普通正文和 .pptx 普通文本框。编辑不含宏的 .xlsm、.xlsb 时需要微软 Excel。请避开旧式 .xls、宏、外链、受保护文件和隐藏或合并的目标单元格。不同办公软件之间可能存在排版差异。</p>
+<h2>常见问题</h2>
+<ul>
+<li><strong>有结果却没看到光标</strong>　检查豆包工作是否允许调用本机脚本，办公窗口是否可见。可双击内置演示单独检查。已经保存的文件不会重播光标。</li>
+<li><strong>提示 NO_OFFICE</strong>　确认已安装并能打开对应的桌面办公组件。</li>
+<li><strong>提示 NO_COMPILER 或 BUILD_FAILED</strong>　检查 .NET Framework 编译组件。如受单位安全策略限制，请联系管理员核查。</li>
+<li><strong>费用</strong>　光标组件无需单独付费。豆包工作和办公软件的费用取决于所用版本。</li>
+</ul>
+<h2>macOS 和 Linux 试用</h2>
+<p>脚本提供 LibreOffice 路径，需要图形桌面、相应办公组件和可导入 uno 的 Python 3。此路径尚未完成真实窗口测试，Linux 上豆包工作客户端的可用性也未核实。仅建议使用演示数据。在解压的技能目录中运行以下命令。</p>
+<pre><code class="language-sh">sh scripts/start.sh --check
+sh scripts/start.sh --wave &quot;$HOME/ColorPilot-示例.xlsx&quot;
+</code></pre>
+<h2>制作图表或看板</h2>
+<p>可以用虚构门店数据试做按年份切换的销售看板。技能先用彩色光标现场写入明细，再由当前可用的表格工具添加图表和联动。彩色光标标记的是技能实际写入的单元格。</p>
+  </main>
+</body>
+</html>
